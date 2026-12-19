@@ -1,0 +1,339 @@
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  position: relative;
+  padding: clamp(2.4rem, 5.2vw, 4.4rem) 0 clamp(3rem, 6vw, 4.8rem);
+  overflow: clip;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(27, 26, 23, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 26, 23, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 42% 34%, #000 22%, transparent 78%);
+  mask-image: radial-gradient(ellipse 82% 76% at 42% 34%, #000 22%, transparent 78%);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -280px;
+  right: -200px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(193, 95, 60, 0.22),
+    rgba(216, 161, 58, 0.08) 46%,
+    transparent 70%
+  );
+  filter: blur(8px);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(2rem, 5vw, 4.2rem);
+  align-items: center;
+}
+
+/* ---------- Copy ---------- */
+.hero-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.hero-eyebrow-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--muted-2);
+}
+
+.hero-title {
+  margin-top: 1.1rem;
+}
+
+.hero-word {
+  display: inline-block;
+  font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(4.4rem, 10vw, 8.4rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.accent-dot {
+  color: var(--rust);
+  margin-left: 0.02em;
+}
+
+.hero-sub {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.9vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.hero-sub em {
+  font-style: normal;
+  color: var(--rust-deep);
+  background-image: linear-gradient(transparent 68%, rgba(193, 95, 60, 0.24) 0);
+}
+
+.hero-lead {
+  margin-top: 1.35rem;
+  max-width: 33em;
+  font-size: 1.06rem;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+.hero-lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.1rem;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0;
+  margin-top: 1.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--muted-2);
+}
+
+.hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.hero-meta li + li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin: 0 0.95rem;
+  border-radius: 50%;
+  background: var(--muted-2);
+  opacity: 0.65;
+}
+
+/* ---------- Visual ---------- */
+.hero-visual {
+  position: relative;
+  padding: 1.7rem 0.3rem 2.5rem;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -14%;
+  left: -9%;
+  width: 124%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(193, 95, 60, 0.34);
+  animation: ring-spin 110s linear infinite;
+}
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -14%;
+  bottom: -20%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(27, 26, 23, 0.08);
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-visual .code-window {
+  transform: rotate(-0.4deg);
+  transition: transform 0.5s var(--ease);
+}
+
+.hero-visual:hover .code-window {
+  transform: rotate(0deg);
+}
+
+.float-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.72rem 1rem 0.72rem 0.78rem;
+  border-radius: 14px;
+  border: 1px solid rgba(27, 26, 23, 0.12);
+  background: var(--card);
+  box-shadow:
+    0 26px 48px -24px rgba(27, 26, 23, 0.5),
+    0 6px 14px -8px rgba(27, 26, 23, 0.22);
+}
+
+.float-proof {
+  top: 0.15rem;
+  right: -0.55rem;
+  transform: rotate(1.8deg);
+}
+
+.float-check {
+  bottom: 0.55rem;
+  left: -0.6rem;
+  transform: rotate(-1.8deg);
+}
+
+.fc-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.fc-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.fc-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.fc-sub {
+  margin-top: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.fc-zero {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 0.9;
+  color: var(--rust);
+  padding: 0 0.15rem 0 0.2rem;
+}
+
+/* ---------- Stats band ---------- */
+.hero-stats-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2.6rem, 5vw, 4rem);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  padding: 1.45rem 1.4rem 1.5rem;
+  border-left: 1px solid var(--line);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.stat-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-prefix {
+  font-size: 0.62em;
+  color: var(--rust);
+  font-weight: 500;
+  margin-right: 0.04em;
+}
+
+.stat-suffix {
+  font-size: 0.56em;
+  font-weight: 600;
+  color: var(--rust);
+  margin-left: 0.08em;
+}
+
+.stat-label {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.stat-note {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.02em;
+  color: var(--muted-2);
+}
+
+.stats-footnote {
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--muted-2);
+}

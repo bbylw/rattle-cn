@@ -1,0 +1,149 @@
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  position: relative;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 0;
+  background: #171614;
+  color: #b9b2a3;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(700px 320px at 12% 0%, rgba(193, 95, 60, 0.14), transparent 70%);
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 0.8fr 1.1fr;
+  gap: 2.4rem;
+  padding-bottom: 2.8rem;
+  border-bottom: 1px solid var(--dark-line);
+}
+
+.brand--footer {
+  color: var(--cream);
+  gap: 0.6rem;
+}
+
+.brand--footer .brand-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.brand--footer .brand-word {
+  font-size: 1.45rem;
+}
+
+.footer-tagline {
+  max-width: 23em;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: #a7a091;
+}
+
+.footer-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  margin-top: 1.3rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--dark-line);
+  background: rgba(243, 239, 230, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #d8d1c2;
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background-color 0.25s;
+}
+
+.footer-repo svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.footer-repo:hover {
+  border-color: rgba(193, 95, 60, 0.6);
+  background: rgba(193, 95, 60, 0.1);
+  color: var(--cream);
+}
+
+.footer-col h3 {
+  margin-bottom: 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #857f71;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.flink {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: #cfc8b9;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.flink:hover {
+  color: #f0b090;
+}
+
+.footer-legal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem 0;
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: #8f897b;
+}
+
+.footer-legal a {
+  color: #c9c2b3;
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 194, 179, 0.35);
+  text-underline-offset: 3px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.footer-legal a:hover {
+  color: #f0b090;
+  text-decoration-color: #f0b090;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.15rem 0 1.4rem;
+  border-top: 1px solid var(--dark-line);
+  font-size: 0.77rem;
+  color: #7f796c;
+}
